@@ -23,9 +23,11 @@ services:
       ports:
          - '5432:5432'
       volumes:
-         - pgdata:/var/lib/postgresql/data
+         - pgdata:/var/lib/postgresql
+         - ./database:/docker-entrypoint-initdb.d:ro
       healthcheck:
-         test: ['CMD-SHELL', 'pg_isready -U cineframe']
+         test:
+            ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U cineframe -d cineframe']
          interval: 5s
          retries: 10
 
