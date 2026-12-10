@@ -73,7 +73,6 @@ export class NotificationService {
    }
 
    async getNotifications(userId: string, page: number, limit: number) {
-      console.log('page', page, 'limit', limit);
       const [[rows, total], unreadCount] = await Promise.all([
          this.repo.findAndCount({
             where: { recipientId: userId },
