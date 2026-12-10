@@ -1,0 +1,32 @@
+name: cineframe
+
+services:
+   api:
+      build: .
+      image: cineframe:latest
+      ports:
+         - '3000:3000'
+      env_file: .env
+      environment:
+         NODE_ENV: development
+      depends_on:
+         db:
+            condition: service_healthy
+
+   db:
+      image: postgres:17
+      environment:
+         POSTGRES_USER: cineframe #tudo local
+         POSTGRES_PASSWORD: cineframe
+         POSTGRES_DB: cineframe
+      ports:
+         - '5432:5432'
+      volumes:
+         - pgdata:/var/lib/postgresql/data
+      healthcheck:
+         test: ['CMD-SHELL', 'pg_isready -U cineframe']
+         interval: 5s
+         retries: 10
+
+volumes:
+   pgdata:

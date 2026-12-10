@@ -14,7 +14,7 @@ export const typeormConfig = registerAs(
          synchronize: false,
          autoLoadEntities: true,
          logging: true,
-         logger: 'file',
+         logger: 'advanced-console',
          subscribers: [UserSubscriber],
          migrations: [__dirname + '/migrations/**/*{.ts,.js}'],
          migrationsRun: true,

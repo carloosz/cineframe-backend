@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.env
+.env.*
+files
+test
+*.log
+Dockerfile
+docker-compose.yml
