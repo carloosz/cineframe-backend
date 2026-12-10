@@ -1,6 +1,7 @@
 import { registerAs } from '@nestjs/config';
 import { TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { UserSubscriber } from 'src/modules/user/users.subscriber';
+import { join } from 'path';
 
 export const typeormConfig = registerAs(
    'TYPEORM_MODULE_CONFIG',
@@ -16,7 +17,7 @@ export const typeormConfig = registerAs(
          logging: true,
          logger: 'advanced-console',
          subscribers: [UserSubscriber],
-         migrations: [__dirname + '/migrations/**/*{.ts,.js}'],
+         migrations: [join(__dirname, '..', 'migrations', '*.{ts,js}')],
          migrationsRun: true,
          migrationsTableName: 'migrations',
       };
